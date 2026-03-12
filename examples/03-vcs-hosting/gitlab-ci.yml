@@ -1,0 +1,16 @@
+# Para usar no GitLab, copie este arquivo para a raiz com o nome .gitlab-ci.yml
+
+stages:
+  - check
+
+check-examples:
+  stage: check
+  image: node:22
+  script:
+    - for file in $(find examples -name "*.js"); do node --check "$file"; done
+
+check-scripts:
+  stage: check
+  image: bash:5
+  script:
+    - for file in $(find examples -name "*.sh"); do bash -n "$file"; done
