@@ -1,0 +1,12 @@
+{
+  "name": "demo-project",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "picocolors": "^1.1.1"
+  }
+}
