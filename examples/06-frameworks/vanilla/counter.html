@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Contador — JavaScript puro</title>
+</head>
+<body>
+  <h1>Contador: <span id="count">0</span></h1>
+  <p>Dobro: <span id="double">0</span></p>
+
+  <button id="decrement">-</button>
+  <button id="increment">+</button>
+  <button id="reset">Zerar</button>
+
+  <p id="message" hidden>Você chegou a 10!</p>
+
+  <script>
+    let count = 0
+
+    const countEl = document.querySelector('#count')
+    const doubleEl = document.querySelector('#double')
+    const messageEl = document.querySelector('#message')
+
+    function render() {
+      countEl.textContent = count
+      doubleEl.textContent = count * 2
+      messageEl.hidden = count < 10
+    }
+
+    document.querySelector('#increment').addEventListener('click', () => {
+      count++
+      render()
+    })
+
+    document.querySelector('#decrement').addEventListener('click', () => {
+      count--
+      render()
+    })
+
+    document.querySelector('#reset').addEventListener('click', () => {
+      count = 0
+      render()
+    })
+  </script>
+</body>
+</html>
